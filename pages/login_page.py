@@ -18,3 +18,9 @@ class LoginPage(BasePage):
     def submit_login(self):
         self.page.get_by_role("button", name="Login").click()
         self.page.wait_for_url("**/shop.php", wait_until="load")
+
+    def login_user(self):
+        self.goto_login_page()
+        self.enter_email()
+        self.enter_password()
+        self.submit_login()
