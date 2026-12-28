@@ -1,18 +1,5 @@
-import pytest
-from playwright.sync_api import sync_playwright
 from pages.login_page import LoginPage
 from pages.home_page import HomePage
-
-
-@pytest.fixture
-def account_session():
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        context = browser.new_context()
-        page = context.new_page()
-        yield page
-        context.close()
-        browser.close()
 
 
 def test_login(account_session, ui_credentials):
