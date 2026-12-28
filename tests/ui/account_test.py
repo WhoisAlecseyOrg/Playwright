@@ -15,8 +15,8 @@ def account_session():
         browser.close()
 
 
-def test_login(account_session):
-    login_page = LoginPage(account_session)
+def test_login(account_session, ui_credentials):
+    login_page = LoginPage(account_session, *ui_credentials)
     login_page.goto_login_page()
     login_page.enter_email()
     login_page.enter_password()
@@ -24,8 +24,8 @@ def test_login(account_session):
     login_page.verify_user_logged_in()
 
 
-def test_logout(account_session):
-    login_page = LoginPage(account_session)
+def test_logout(account_session, ui_credentials):
+    login_page = LoginPage(account_session, *ui_credentials)
     login_page.goto_login_page()
     login_page.enter_email()
     login_page.enter_password()

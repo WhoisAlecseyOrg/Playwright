@@ -13,8 +13,8 @@ def account_session():
         context.close()
         browser.close()
 
-def test_add_to_cart(account_session):
-    login_page = LoginPage(account_session)
+def test_add_to_cart(account_session, ui_credentials):
+    login_page = LoginPage(account_session, *ui_credentials)
     login_page.login_user()
 
     mens_wear_page = MensWearPage(account_session)

@@ -3,17 +3,19 @@ from playwright.sync_api import Page
 
 
 class LoginPage(BasePage):
-    def __init__(self, page: Page):
+    def __init__(self, page: Page, username: str, password: str):
         super().__init__(page)
+        self.username = username
+        self.password = password
 
     def goto_login_page(self):
         self.page.goto("https://shop.qaautomationlabs.com/index.php")
 
     def enter_email(self):
-        self.page.get_by_role("textbox", name="Email").fill("demo@demo.com")
+        self.page.get_by_role("textbox", name="Email").fill(self.username)
 
     def enter_password(self):
-        self.page.get_by_test_id("login-password-input").fill("demo")
+        self.page.get_by_test_id("login-password-input").fill(self.password)
 
     def submit_login(self):
         self.page.get_by_role("button", name="Login").click()
