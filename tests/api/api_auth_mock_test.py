@@ -9,7 +9,7 @@ def test_mock_successful_login():
 
     result = request.post(
         "/v1/auth/login",
-        data={"email": "qa@demo.io", "password": "Password123"},
+        data={"email": "user@example.test", "password": "mock-password"},
     )
 
     request.post.assert_called_once()
@@ -25,7 +25,7 @@ def test_mock_failed_login():
 
     result = request.post(
         "/v1/auth/login",
-        data={"email": "qa@demo.io", "password": "wrong"},
+        data={"email": "user@example.test", "password": "invalid-mock-password"},
     )
 
     request.post.assert_called_once()

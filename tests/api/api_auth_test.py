@@ -14,10 +14,11 @@ def api_request() -> Generator[APIRequestContext, None, None]:
         request.dispose()
 
 
-def test_login_with_valid_credentials_returns_tokens_and_user(api_request):
+def test_login_with_valid_credentials_returns_tokens_and_user(api_request, api_credentials):
+    email, password = api_credentials
     response = api_request.post(
         "/v1/auth/login",
-        data={"email": "qa@demo.io", "password": "Password123"},
+        data={"email": email, "password": password},
     )
 
     assert response.status == 200
@@ -27,14 +28,15 @@ def test_login_with_valid_credentials_returns_tokens_and_user(api_request):
     assert data["accessToken"]
     assert data["refreshToken"]
     assert data["expiresIn"] > 0
-    assert data["user"]["email"] == "qa@demo.io"
+    assert data["user"]["email"] == email
     assert data["user"]["id"]
 
 
-def test_login_with_invalid_password_returns_unauthorized(api_request):
+def test_login_with_invalid_password_returns_unauthorized(api_request, api_credentials):
+    email, _ = api_credentials
     response = api_request.post(
         "/v1/auth/login",
-        data={"email": "qa@demo.io", "password": "WrongPassword"},
+        data={"email": email, "password": "WrongPassword"},
     )
 
     assert response.status == 401
